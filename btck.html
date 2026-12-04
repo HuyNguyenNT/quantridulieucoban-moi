@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTCK - Phương án quản trị và sử dụng dữ liệu theo dõi giải quyết hồ sơ</title>
+<style>/* VOICE: phiếu công vụ rõ ràng, tin cậy; IDEA: tờ phiếu giấy của lớp học được số hóa;
+   PICTURE: chính các bảng điền; COLOUR: màu theo ngày học như bộ slide; TYPE: Arial; LAYOUT: một cột đọc, thanh công cụ trên cùng */
+:root{color-scheme:light;--ink:#14213D;--mute:#5E6778;--line:#D5DBE5;--bg:#F4F5F7;--paper:#fff;--acc:#1F4E8C;--soft:#E3EAF4;--warn:#B42318}
+.d1{--acc:#1F4E8C;--soft:#E3EAF4}.d2{--acc:#2F7D5B;--soft:#E1EFE8}.d3{--acc:#6A4C9C;--soft:#ECE6F4}.d4{--acc:#B5531C;--soft:#F6E6DB}.d5{--acc:#14213D;--soft:#E6E8EE}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Arial,Helvetica,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+b,strong,th,h1,h2,h3,dt{font-weight:700}b b,b strong,strong b,strong strong{font-weight:inherit}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px max(3vw,12px);background:#14213D;color:#fff}
+.bar .sp{flex:1}
+.bar .saved{color:#C9D3E6;font-size:14px;margin-right:4px}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:1px solid #C9D3E6;border-radius:8px;background:#fff;color:#14213D;font:600 15px Arial,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.bar .btn{background:transparent;color:#fff;border-color:#4A5A7A}
+.btn:hover{border-color:var(--acc)}.bar .btn:hover{background:#24345A}
+.btn.pri{background:#14213D;color:#fff;border-color:#14213D}
+.btn.warn{color:var(--warn)}.bar .btn.warn{color:#FFC9C2}
+.btn:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #F2B705;outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:24px max(4vw,14px) 64px}
+.ph,.hero{background:var(--paper);border-top:8px solid var(--acc);border-radius:12px;padding:22px 26px;margin-bottom:16px;box-shadow:0 1px 3px rgba(20,33,61,.08)}
+.kicker{margin:0 0 6px;color:var(--mute);font-size:14px}
+h1{margin:0;font-size:clamp(24px,3.4vw,34px);line-height:1.15;text-wrap:balance}
+h1 .code{color:var(--acc)}
+.meta{margin:8px 0 0;color:var(--mute);font-size:15px}
+.lead{margin:10px 0 0;max-width:70ch}
+.sec{background:var(--paper);border-radius:12px;padding:20px 26px;margin:0 0 16px;box-shadow:0 1px 3px rgba(20,33,61,.08)}
+.sec>h2{margin:0 0 12px;font-size:22px;color:var(--acc)}
+.sec h3{font-size:18px;margin:18px 0 8px}
+.sec p{margin:0 0 10px;text-align:justify}
+.hint{color:var(--mute)}
+.grp{margin:0 0 16px;background:var(--soft);border-radius:12px;padding:12px 18px;position:relative}
+.grp dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 18px;margin:0}
+.grp dt{font-size:13px;color:var(--mute);font-weight:600}.grp dd{margin:0;font-weight:700}
+.grp .edit{position:absolute;right:14px;top:10px;font-size:14px}
+.warnbox{margin:0;color:#7A2E0E}
+.toc{background:var(--paper);border-radius:12px;padding:12px 18px;margin:0 0 16px;font-size:15px}
+.toc ol{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0 0;padding:0;list-style:none}
+.toc b{color:var(--mute);font-size:13px}
+.ref{font-size:15px;margin:-4px 0 16px}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:15px;background:#fff}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+thead th{background:var(--soft);text-align:center;vertical-align:middle}
+td.c,th.c{text-align:center}.nw{white-space:nowrap}
+tbody td:first-child{font-weight:600}
+table.steps td:first-child{font-weight:700;color:var(--acc)}
+tfoot td{font-weight:700;background:var(--soft)}
+.tblwrap{overflow-x:auto}
+textarea,input.inl,select,.gform input{font:16px/1.45 Arial,sans-serif;color:var(--ink)}
+td textarea{display:block;width:100%;min-height:44px;border:0;border-radius:4px;background:#FAFBFD;padding:6px;resize:vertical;overflow:hidden}
+td textarea:hover{background:#F1F4FA}
+textarea.big{display:block;width:100%;min-height:96px;border:1px solid var(--line);border-radius:8px;background:#FAFBFD;padding:10px;margin:0 0 12px;resize:vertical;overflow:hidden}
+input.inl{border:0;border-bottom:2px solid var(--acc);background:#FAFBFD;padding:2px 6px;max-width:100%}
+select{min-height:40px;width:100%;border:1px solid var(--line);border-radius:6px;background:#fff;padding:4px}
+input.num{width:5em;min-height:40px;font-size:16px;text-align:center;border:1px solid var(--line);border-radius:6px}
+output{font-weight:700}
+.task-list{list-style:none;padding-left:0}.task-list label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.task-list input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--acc)}
+.done{color:var(--mute);font-size:15px}
+.pv{display:none}
+tr.ex td{background:#FFF4D6;color:#5A5A5A;font-style:italic;font-weight:400}
+p.ex{background:#FFF4D6;border-left:4px solid #D9A21B;border-radius:6px;padding:6px 12px;color:#4A4A4A;font-size:15px;text-align:left}
+p.ex strong{font-style:normal;color:#7A5A00}
+body.noex .ex{display:none}
+/* trang chính */
+.gform{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}
+.gform label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
+.gform label.w{grid-column:1/-1}
+.gform input,.gform textarea{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#FAFBFD;color:var(--ink);font-weight:400}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.row .saved{color:var(--mute);font-size:14px;flex:1}
+h3.day{margin:18px 0 8px;font-size:16px;color:var(--acc)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.card{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:10px;text-decoration:none;color:var(--ink);background:#fff}
+.card:hover{background:var(--soft)}
+.card .code{font-weight:700;color:var(--acc)}.card .t{font-weight:600;line-height:1.3}.card .m,.card .pn{font-size:13px;color:var(--mute)}
+.card .pr{height:6px;background:#EEF0F4;border-radius:3px;overflow:hidden;margin-top:4px}.card .pr i{display:block;height:100%;width:0;background:var(--acc)}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600}
+@media(max-width:720px){.bar{position:static}.sec,.ph,.hero{padding:16px}body{font-size:16px}
+ .tblwrap table{min-width:560px}}
+@media print{
+ @page{size:A4;margin:14mm 12mm}
+ body{background:#fff;font-size:11.5pt}
+ .bar,.toc,.ref,.done,.btn,.grp .edit,details,#sao-luu,.ex{display:none!important}
+ .wrap{max-width:none;padding:0}.sec,.ph,.hero,.grp{box-shadow:none;border-radius:0;padding:6px 0;margin:0 0 8px}
+ .ph{border-top:3px solid var(--acc)}
+ .grp{border:1px solid #999;padding:6px 10px}
+ textarea{display:none!important}.pv{display:block;white-space:pre-wrap;min-height:1.4em}
+ td .pv{min-height:2.6em}textarea.big+.pv{border:1px solid #999;min-height:5em;padding:4px 6px;margin-bottom:8px}
+ tr{break-inside:avoid}h2,h3{break-after:avoid}
+ select{border:0;appearance:none;-webkit-appearance:none;padding:0}
+ input.num{border:0}
+}
+</style></head>
+<body data-page="btck">
+<div class="bar" role="toolbar" aria-label="Công cụ">
+<a class="btn" href="index.html">← Trang chính</a><a class="btn" href="bt4-2.html" title="Chia sẻ an toàn và xử lý sự cố">← BT4.2</a>
+<span class="sp"></span><span class="saved" aria-live="polite"></span>
+<button class="btn" data-act="ex" aria-pressed="false">Ẩn ví dụ</button>
+<button class="btn" data-act="print">In / Lưu PDF</button>
+<button class="btn" data-act="export">Tải bản lưu</button>
+<label class="btn">Mở bản lưu<input type="file" accept=".json,application/json" data-act="import" hidden></label>
+<button class="btn warn" data-act="clear">Xóa phiếu</button></div>
+<main class="wrap d5">
+<header class="ph"><p class="kicker">Quản trị dữ liệu trong cơ quan nhà nước · Phiếu thực hành</p>
+<h1><span class="code">BTCK</span> Phương án quản trị và sử dụng dữ liệu theo dõi giải quyết hồ sơ</h1>
+<p class="meta">Làm cá nhân · nộp vào ngày kết thúc khóa học · Sản phẩm: Phiếu phương án quản trị và sử dụng dữ liệu (5 bước), làm cá nhân</p></header>
+<section class="grp" aria-label="Thông tin học viên"></section>
+<nav class="toc" aria-label="Mục lục"><b>Trong phiếu này</b><ol><li><a href="#thong-tin-chung">Thông tin chung</a></li><li><a href="#buoc-1-muc-tieu-pham-vi-va-trach-nhiem">Bước 1. Mục tiêu, phạm vi và trách nhiệm</a></li><li><a href="#buoc-2-mo-ta-du-lieu">Bước 2. Mô tả dữ liệu</a></li><li><a href="#buoc-3-xu-ly-chat-luong">Bước 3. Xử lý chất lượng</a></li><li><a href="#buoc-4-bang-quyet-dinh-chia-se-mo-ai">Bước 4. Bảng quyết định chia sẻ - mở - AI</a></li><li><a href="#buoc-5-ba-viec-uu-tien-sau-khoa">Bước 5. Ba việc ưu tiên sau khóa</a></li><li><a href="#phan-mo-rong-khuyen-khich-khong-bat-buoc">Phần mở rộng (khuyến khích, không bắt buộc)</a></li><li><a href="#tieu-chi-cham-100-diem">Tiêu chí chấm (100 điểm)</a></li><li><a href="#bang-tu-kiem-truoc-khi-nop">Bảng tự kiểm trước khi nộp</a></li></ol></nav>
+<section class="sec" id="thong-tin-chung"><h2>Thông tin chung</h2><p><strong>Tình huống.</strong> Cơ quan giả định phối hợp ba đơn vị
+DV-A, DV-B, DV-C theo dõi tiến độ giải quyết hồ sơ. Dữ liệu trích tại
+ngày 16/10/2026 có 11 dòng nhưng chỉ 10 mã hồ sơ, cùng các lỗi đã học.
+Lãnh đạo cần báo cáo tình hình; một đơn vị phối hợp đề nghị nhận dữ
+liệu; cơ quan xem xét công bố thông tin tổng hợp và dùng AI soạn nhận
+xét. Học viên đóng vai thành viên tổ công tác liên chức năng, đề xuất
+phương án đủ rõ để phân công thực hiện. Chỉ dùng dữ liệu giả định trong
+tài liệu; không đưa dữ liệu cá nhân hay hồ sơ công vụ thật vào bài.</p><p><strong>Quy định nộp bài:</strong> mỗi học viên hoàn thành phiếu này
+(trên đường link của lớp hoặc bản Word), làm ngoài giờ học, mỗi ngày một
+bước (khoảng 20-30 phút); ghi họ tên và đơn vị, rồi in hoặc lưu PDF để
+nộp cuối Ngày 4, cùng buổi làm bài kiểm tra cuối khóa. Kết quả bài này
+và bài kiểm tra cuối khóa cùng dùng để đánh giá kết quả học tập. Kênh
+nộp do đơn vị tổ chức thông báo.</p><h3 id="trinh-tu">Trình tự thực hiện</h3><table class="steps"><thead><tr><th class="c">Bước</th><th class="c">Thời gian</th><th>Việc cần làm</th></tr></thead><tbody><tr><td class="c">1</td><td class="c nw">Ngày 1</td><td>Bước 1, dùng kết quả BT1.1</td></tr><tr><td class="c">2</td><td class="c nw">Ngày 2</td><td>Bước 2, dùng BT2.1</td></tr><tr><td class="c">3</td><td class="c nw">Ngày 3</td><td>Bước 3, dùng BT3.1</td></tr><tr><td class="c">4</td><td class="c nw">Ngày 4</td><td>Bước 4, dùng BT4.1; Bước 5, rà soát theo bảng tự kiểm rồi nộp cùng buổi trắc nghiệm</td></tr></tbody></table><p>Ví dụ trong phiếu dùng bối cảnh khác (danh sách hộ kinh doanh của một
+phường), chỉ để minh họa cách ghi; không chép vào bài.</p></section>
+<section class="sec" id="buoc-1-muc-tieu-pham-vi-va-trach-nhiem"><h2>Bước 1. Mục tiêu, phạm vi và trách nhiệm</h2><p>Nêu câu hỏi báo cáo; tách vai trò pháp lý với phân công nội bộ; ghi
+rõ thông tin nào đề bài chưa đủ để kết luận.</p>
+<p class="ex"><em><strong>Ví dụ:</strong> câu hỏi báo cáo: "Quý III phường cấp đăng
+ký cho bao nhiêu hộ kinh doanh, bao nhiêu hộ đúng hạn, theo ngành nghề
+nào?"</em></p>
+<div><p><strong>Câu hỏi báo cáo:</strong>
+</p><textarea aria-label="Nội dung" class="big" data-f="btck.1" rows="3"></textarea></div>
+<div class="tblwrap"><table class="grid">
+<colgroup>
+<col style="width: 31%"/>
+<col style="width: 31%"/>
+<col style="width: 36%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Vai trò</strong></th>
+<th><strong>Đơn vị / người</strong></th>
+<th><strong>Căn cứ, hoặc "cần xác nhận"</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd ex">
+<td><em>Ví dụ - Đơn vị cập nhật nguồn (bảng hộ kinh doanh)</em></td>
+<td><em>Bộ phận một cửa của phường</em></td>
+<td><em>Quyết định phân công của UBND phường</em></td>
+</tr>
+<tr class="even">
+<td>Chủ sở hữu dữ liệu</td>
+<td><textarea aria-label="Đơn vị / người" data-f="btck.2" rows="2"></textarea></td>
+<td><textarea aria-label='Căn cứ, hoặc "cần xác nhận"' data-f="btck.3" rows="2"></textarea></td>
+</tr>
+<tr class="odd">
+<td>Đơn vị quản lý, vận hành cơ sở dữ liệu</td>
+<td><textarea aria-label="Đơn vị / người" data-f="btck.4" rows="2"></textarea></td>
+<td><textarea aria-label='Căn cứ, hoặc "cần xác nhận"' data-f="btck.5" rows="2"></textarea></td>
+</tr>
+<tr class="even">
+<td>Đơn vị cập nhật, xác nhận dữ liệu nguồn</td>
+<td><textarea aria-label="Đơn vị / người" data-f="btck.6" rows="2"></textarea></td>
+<td><textarea aria-label='Căn cứ, hoặc "cần xác nhận"' data-f="btck.7" rows="2"></textarea></td>
+</tr>
+<tr class="odd">
+<td>Đầu mối tổng hợp báo cáo</td>
+<td><textarea aria-label="Đơn vị / người" data-f="btck.8" rows="2"></textarea></td>
+<td><textarea aria-label='Căn cứ, hoặc "cần xác nhận"' data-f="btck.9" rows="2"></textarea></td>
+</tr>
+<tr class="even">
+<td>Người quyết định cung cấp, công bố</td>
+<td><textarea aria-label="Đơn vị / người" data-f="btck.10" rows="2"></textarea></td>
+<td><textarea aria-label='Căn cứ, hoặc "cần xác nhận"' data-f="btck.11" rows="2"></textarea></td>
+</tr>
+</tbody>
+</table></div>
+<p class="ex"><em><strong>Ví dụ:</strong> đề bài chưa nêu ai được quyết định công
+bố danh sách; cần xác nhận với lãnh đạo UBND phường.</em></p>
+<div><p><strong>Thông tin đề bài chưa đủ để kết luận:</strong>
+</p><textarea aria-label="Nội dung" class="big" data-f="btck.12" rows="3"></textarea></div></section><section class="sec" id="buoc-2-mo-ta-du-lieu"><h2>Bước 2. Mô tả dữ liệu</h2><p>Một bản ghi danh mục cho DS-HS-20261016 và hai mục từ điển cho
+ngay_hoan_thanh, trang_thai; nêu đơn vị bản ghi, kỳ chốt, nguồn, phiên
+bản và điều kiện sử dụng.</p>
+<div class="tblwrap"><table class="grid">
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 66%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Thông tin cần ghi</strong></th>
+<th><strong>Nội dung</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd ex">
+<td><em>Ví dụ - Ngày chốt và phiên bản</em></td>
+<td><em>30/9/2026, phiên bản 1.0; bản sửa sau xác minh ghi 1.1</em></td>
+</tr>
+<tr class="even">
+<td>Mã, tên, mục đích</td>
+<td><textarea aria-label="Nội dung" data-f="btck.13" rows="2"></textarea></td>
+</tr>
+<tr class="odd">
+<td>Phạm vi và một dòng biểu diễn gì</td>
+<td><textarea aria-label="Nội dung" data-f="btck.14" rows="2"></textarea></td>
+</tr>
+<tr class="even">
+<td>Nguồn, người liên hệ, xác minh</td>
+<td><textarea aria-label="Nội dung" data-f="btck.15" rows="2"></textarea></td>
+</tr>
+<tr class="odd">
+<td>Ngày chốt và phiên bản</td>
+<td><textarea aria-label="Nội dung" data-f="btck.16" rows="2"></textarea></td>
+</tr>
+<tr class="even">
+<td>Cấu trúc, từ điển và bảng mã liên quan</td>
+<td><textarea aria-label="Nội dung" data-f="btck.17" rows="2"></textarea></td>
+</tr>
+<tr class="odd">
+<td>Chất lượng, điều kiện sử dụng và lưu giữ</td>
+<td><textarea aria-label="Nội dung" data-f="btck.18" rows="2"></textarea></td>
+</tr>
+</tbody>
+</table></div>
+<p class="ex"><em><strong>Ví dụ:</strong> trường ngay_cap - ngày cấp giấy chứng
+nhận; kiểu ngày YYYY-MM-DD; bắt buộc khi trạng thái là "Đã cấp"; không
+sau ngày chốt; đầu mối xác minh: bộ phận một cửa.</em></p>
+<div class="tblwrap"><table class="grid">
+<colgroup>
+<col style="width: 31%"/>
+<col style="width: 34%"/>
+<col style="width: 34%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Thông tin cần mô tả</strong></th>
+<th><strong>ngay_hoan_thanh</strong></th>
+<th><strong>trang_thai</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ý nghĩa nghiệp vụ</td>
+<td><textarea aria-label="ngay_hoan_thanh" data-f="btck.19" rows="2"></textarea></td>
+<td><textarea aria-label="trang_thai" data-f="btck.20" rows="2"></textarea></td>
+</tr>
+<tr class="even">
+<td>Kiểu, định dạng</td>
+<td><textarea aria-label="ngay_hoan_thanh" data-f="btck.21" rows="2"></textarea></td>
+<td><textarea aria-label="trang_thai" data-f="btck.22" rows="2"></textarea></td>
+</tr>
+<tr class="odd">
+<td>Bắt buộc / điều kiện có giá trị</td>
+<td><textarea aria-label="ngay_hoan_thanh" data-f="btck.23" rows="2"></textarea></td>
+<td><textarea aria-label="trang_thai" data-f="btck.24" rows="2"></textarea></td>
+</tr>
+<tr class="even">
+<td>Giá trị cho phép và quy tắc liên quan</td>
+<td><textarea aria-label="ngay_hoan_thanh" data-f="btck.25" rows="2"></textarea></td>
+<td><textarea aria-label="trang_thai" data-f="btck.26" rows="2"></textarea></td>
+</tr>
+<tr class="odd">
+<td>Đầu mối xác minh</td>
+<td><textarea aria-label="ngay_hoan_thanh" data-f="btck.27" rows="2"></textarea></td>
+<td><textarea aria-label="trang_thai" data-f="btck.28" rows="2"></textarea></td>
+</tr>
+</tbody>
+</table></div></section><section class="sec" id="buoc-3-xu-ly-chat-luong"><h2>Bước 3. Xử lý chất lượng</h2><p>Nêu đủ sáu nhóm vấn đề; chọn hai lỗi để mô tả cách kiểm chứng tại
+nguồn, người xử lý, bằng chứng và phản hồi; trình bày tỷ lệ đúng hạn
+minh họa đúng mẫu số và giới hạn.</p>
+<div class="tblwrap"><table class="grid">
+<colgroup>
+<col style="width: 16%"/>
+<col style="width: 22%"/>
+<col style="width: 33%"/>
+<col style="width: 27%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Nhóm vấn đề</strong></th>
+<th><strong>Dòng / trường</strong></th>
+<th><strong>Quy tắc bị vi phạm</strong></th>
+<th><strong>Ảnh hưởng</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd ex">
+<td><em>Ví dụ - Thiếu giá trị bắt buộc</em></td>
+<td><em>HKD-015 / ngay_cap</em></td>
+<td><em>Đã cấp thì phải có ngày cấp</em></td>
+<td><em>Không tính được thời gian cấp</em></td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td><textarea aria-label="Dòng / trường" data-f="btck.29" rows="2"></textarea></td>
+<td><textarea aria-label="Quy tắc bị vi phạm" data-f="btck.30" rows="2"></textarea></td>
+<td><textarea aria-label="Ảnh hưởng" data-f="btck.31" rows="2"></textarea></td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td><textarea aria-label="Dòng / trường" data-f="btck.32" rows="2"></textarea></td>
+<td><textarea aria-label="Quy tắc bị vi phạm" data-f="btck.33" rows="2"></textarea></td>
+<td><textarea aria-label="Ảnh hưởng" data-f="btck.34" rows="2"></textarea></td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td><textarea aria-label="Dòng / trường" data-f="btck.35" rows="2"></textarea></td>
+<td><textarea aria-label="Quy tắc bị vi phạm" data-f="btck.36" rows="2"></textarea></td>
+<td><textarea aria-label="Ảnh hưởng" data-f="btck.37" rows="2"></textarea></td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td><textarea aria-label="Dòng / trường" data-f="btck.38" rows="2"></textarea></td>
+<td><textarea aria-label="Quy tắc bị vi phạm" data-f="btck.39" rows="2"></textarea></td>
+<td><textarea aria-label="Ảnh hưởng" data-f="btck.40" rows="2"></textarea></td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td><textarea aria-label="Dòng / trường" data-f="btck.41" rows="2"></textarea></td>
+<td><textarea aria-label="Quy tắc bị vi phạm" data-f="btck.42" rows="2"></textarea></td>
+<td><textarea aria-label="Ảnh hưởng" data-f="btck.43" rows="2"></textarea></td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td><textarea aria-label="Dòng / trường" data-f="btck.44" rows="2"></textarea></td>
+<td><textarea aria-label="Quy tắc bị vi phạm" data-f="btck.45" rows="2"></textarea></td>
+<td><textarea aria-label="Ảnh hưởng" data-f="btck.46" rows="2"></textarea></td>
+</tr>
+</tbody>
+</table></div>
+<div class="tblwrap"><table class="grid">
+<colgroup>
+<col style="width: 16%"/>
+<col style="width: 30%"/>
+<col style="width: 22%"/>
+<col style="width: 30%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Lỗi</strong></th>
+<th><strong>Kiểm chứng tại nguồn</strong></th>
+<th><strong>Người xử lý</strong></th>
+<th><strong>Bằng chứng và phản hồi</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd ex">
+<td><em>Ví dụ - HKD-015 thiếu ngày cấp</em></td>
+<td><em>Đối chiếu sổ cấp giấy chứng nhận</em></td>
+<td><em>Bộ phận một cửa</em></td>
+<td><em>Ảnh sổ cấp; báo lại đầu mối dữ liệu trong 2 ngày</em></td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td><textarea aria-label="Kiểm chứng tại nguồn" data-f="btck.47" rows="2"></textarea></td>
+<td><textarea aria-label="Người xử lý" data-f="btck.48" rows="2"></textarea></td>
+<td><textarea aria-label="Bằng chứng và phản hồi" data-f="btck.49" rows="2"></textarea></td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td><textarea aria-label="Kiểm chứng tại nguồn" data-f="btck.50" rows="2"></textarea></td>
+<td><textarea aria-label="Người xử lý" data-f="btck.51" rows="2"></textarea></td>
+<td><textarea aria-label="Bằng chứng và phản hồi" data-f="btck.52" rows="2"></textarea></td>
+</tr>
+</tbody>
+</table></div>
+<p class="ex"><em><strong>Ví dụ:</strong> 8/9 hồ sơ đúng hạn = 88,9%; mẫu số là hồ
+sơ đã hoàn thành đủ điều kiện tính; chưa gồm 2 hồ sơ đang xác
+minh.</em></p>
+<div><p>Tỷ lệ đúng hạn: <input aria-label="Điền" class="inl" data-f="btck.53" size="6" type="text"/>/ <input aria-label="Điền" class="inl" data-f="btck.54" size="6" type="text"/>= <input aria-label="Điền" class="inl" data-f="btck.55" size="6" type="text"/>%. Mẫu số là:
+</p><textarea aria-label="Nội dung" class="big" data-f="btck.56" rows="3"></textarea></div>
+<div><p><strong>Giới hạn khi diễn giải:</strong>
+</p><textarea aria-label="Nội dung" class="big" data-f="btck.57" rows="3"></textarea></div></section><section class="sec" id="buoc-4-bang-quyet-dinh-chia-se-mo-ai"><h2>Bước 4. Bảng quyết định chia sẻ - mở - AI</h2><p>Với từng hành động: dữ liệu tối thiểu, điều kiện và căn cứ cần xác
+minh, rủi ro, biện pháp, người chịu trách nhiệm.</p>
+<div class="tblwrap"><table class="grid">
+<colgroup>
+<col style="width: 18%"/>
+<col style="width: 19%"/>
+<col style="width: 22%"/>
+<col style="width: 21%"/>
+<col style="width: 17%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Hành động</strong></th>
+<th><strong>Dữ liệu tối thiểu</strong></th>
+<th><strong>Điều kiện, căn cứ cần xác minh</strong></th>
+<th><strong>Rủi ro và biện pháp</strong></th>
+<th><strong>Người chịu trách nhiệm</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd ex">
+<td><em>Ví dụ - Công bố số hộ kinh doanh theo ngành</em></td>
+<td><em>Số hộ theo ngành, không có tên chủ hộ</em></td>
+<td><em>Đã được lãnh đạo duyệt; số liệu đã chốt</em></td>
+<td><em>Lộ danh tính khi ngành có 1-2 hộ: gộp nhóm nhỏ</em></td>
+<td><em>Đầu mối dữ liệu; lãnh đạo duyệt</em></td>
+</tr>
+<tr class="even">
+<td>Chia sẻ cho đơn vị phối hợp</td>
+<td><textarea aria-label="Dữ liệu tối thiểu" data-f="btck.58" rows="2"></textarea></td>
+<td><textarea aria-label="Điều kiện, căn cứ cần xác minh" data-f="btck.59" rows="2"></textarea></td>
+<td><textarea aria-label="Rủi ro và biện pháp" data-f="btck.60" rows="2"></textarea></td>
+<td><textarea aria-label="Người chịu trách nhiệm" data-f="btck.61" rows="2"></textarea></td>
+</tr>
+<tr class="odd">
+<td>Công bố thông tin tổng hợp</td>
+<td><textarea aria-label="Dữ liệu tối thiểu" data-f="btck.62" rows="2"></textarea></td>
+<td><textarea aria-label="Điều kiện, căn cứ cần xác minh" data-f="btck.63" rows="2"></textarea></td>
+<td><textarea aria-label="Rủi ro và biện pháp" data-f="btck.64" rows="2"></textarea></td>
+<td><textarea aria-label="Người chịu trách nhiệm" data-f="btck.65" rows="2"></textarea></td>
+</tr>
+<tr class="even">
+<td>Dùng AI soạn nhận xét</td>
+<td><textarea aria-label="Dữ liệu tối thiểu" data-f="btck.66" rows="2"></textarea></td>
+<td><textarea aria-label="Điều kiện, căn cứ cần xác minh" data-f="btck.67" rows="2"></textarea></td>
+<td><textarea aria-label="Rủi ro và biện pháp" data-f="btck.68" rows="2"></textarea></td>
+<td><textarea aria-label="Người chịu trách nhiệm" data-f="btck.69" rows="2"></textarea></td>
+</tr>
+</tbody>
+</table></div></section><section class="sec" id="buoc-5-ba-viec-uu-tien-sau-khoa"><h2>Bước 5. Ba việc ưu tiên sau khóa</h2><p>Mỗi việc có người phụ trách, sản phẩm, thời gian dự kiến và cách kiểm
+tra hoàn thành. Đây là kế hoạch đề xuất, không phải mốc thời hạn pháp
+luật.</p>
+<div class="tblwrap"><table class="grid">
+<colgroup>
+<col style="width: 5%"/>
+<col style="width: 25%"/>
+<col style="width: 16%"/>
+<col style="width: 19%"/>
+<col style="width: 14%"/>
+<col style="width: 18%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>Việc</strong></th>
+<th><strong>Người phụ trách</strong></th>
+<th><strong>Sản phẩm</strong></th>
+<th><strong>Thời gian dự kiến</strong></th>
+<th><strong>Cách kiểm tra</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd ex">
+<td><em>Ví dụ</em></td>
+<td><em>Lập bảng mã ngành nghề dùng chung cho phường</em></td>
+<td><em>Phòng Kinh tế</em></td>
+<td><em>Bảng mã có định nghĩa</em></td>
+<td><em>Quý I/2027</em></td>
+<td><em>Phần mềm một cửa dùng đúng bảng mã</em></td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td><textarea aria-label="Việc" data-f="btck.70" rows="2"></textarea></td>
+<td><textarea aria-label="Người phụ trách" data-f="btck.71" rows="2"></textarea></td>
+<td><textarea aria-label="Sản phẩm" data-f="btck.72" rows="2"></textarea></td>
+<td><textarea aria-label="Thời gian dự kiến" data-f="btck.73" rows="2"></textarea></td>
+<td><textarea aria-label="Cách kiểm tra" data-f="btck.74" rows="2"></textarea></td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td><textarea aria-label="Việc" data-f="btck.75" rows="2"></textarea></td>
+<td><textarea aria-label="Người phụ trách" data-f="btck.76" rows="2"></textarea></td>
+<td><textarea aria-label="Sản phẩm" data-f="btck.77" rows="2"></textarea></td>
+<td><textarea aria-label="Thời gian dự kiến" data-f="btck.78" rows="2"></textarea></td>
+<td><textarea aria-label="Cách kiểm tra" data-f="btck.79" rows="2"></textarea></td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td><textarea aria-label="Việc" data-f="btck.80" rows="2"></textarea></td>
+<td><textarea aria-label="Người phụ trách" data-f="btck.81" rows="2"></textarea></td>
+<td><textarea aria-label="Sản phẩm" data-f="btck.82" rows="2"></textarea></td>
+<td><textarea aria-label="Thời gian dự kiến" data-f="btck.83" rows="2"></textarea></td>
+<td><textarea aria-label="Cách kiểm tra" data-f="btck.84" rows="2"></textarea></td>
+</tr>
+</tbody>
+</table></div></section><section class="sec" id="phan-mo-rong-khuyen-khich-khong-bat-buoc"><h2>Phần mở rộng (khuyến khích, không bắt buộc)</h2><p>Đối
+chiếu phương án của mình với khung quản trị dữ liệu của bộ, tỉnh nơi
+mình công tác: khung đã giao 05 bộ phận chưa, có danh mục và chỉ tiêu đo
+không, căn cứ còn hiệu lực không. Chỉ dùng thông tin đã công bố.</p>
+<textarea aria-label="Nội dung" class="big" data-f="btck.85" rows="4"></textarea></section><section class="sec" id="tieu-chi-cham-100-diem"><h2>Tiêu chí chấm (100 điểm)</h2><div class="tblwrap"><table class="grid">
+<colgroup>
+<col style="width: 37%"/>
+<col style="width: 9%"/>
+<col style="width: 52%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Tiêu chí</strong></th>
+<th><strong>Điểm</strong></th>
+<th><strong>Mức thể hiện</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Hiểu đúng kiến thức và căn cứ</td>
+<td>30</td>
+<td>26-30: phân biệt đúng khái niệm, phạm vi, trách nhiệm; căn cứ còn
+hiệu lực, nêu giới hạn. 21-25: cơ bản đúng, thiếu một phần giải thích.
+13-20: hiểu một phần, còn nhầm có ảnh hưởng. 0-12: sai trọng tâm hoặc
+dùng căn cứ không phù hợp.</td>
+</tr>
+<tr class="even">
+<td>Phân công vai trò và phối hợp</td>
+<td>25</td>
+<td>22-25: rõ người quyết định, người thực hiện, phối hợp và bằng chứng.
+18-21: cơ bản rõ. 11-17: còn chồng chéo hoặc thiếu đầu mối. 0-10: giao
+chung chung hoặc dồn mọi việc cho CNTT.</td>
+</tr>
+<tr class="odd">
+<td>Tính khả thi của phương án</td>
+<td>30</td>
+<td>26-30: xử lý đúng lỗi, chỉ tiêu, chia sẻ - mở - AI; có bước, sản
+phẩm và kiểm chứng. 21-25: làm được, thiếu vài điều kiện. 13-20: chỉ nêu
+nguyên tắc, ít bước thực hiện. 0-12: tự sửa số, suy diễn kết quả hoặc
+không bảo đảm phạm vi dữ liệu.</td>
+</tr>
+<tr class="even">
+<td>Lập luận và trình bày</td>
+<td>15</td>
+<td>13-15: mạch lạc, bảng gọn, có nguồn. 10-12: dễ theo dõi, còn lỗi
+nhỏ. 6-9: thiếu giải thích hoặc thiếu thống nhất. 0-5: khó kiểm tra, mâu
+thuẫn hoặc sao chép.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bài đạt khi ≥ 50/100. Chấp nhận phương án khác đáp án mẫu nếu căn cứ
+và lập luận phù hợp.</p></section><section class="sec" id="bang-tu-kiem-truoc-khi-nop"><h2>Bảng tự kiểm trước khi nộp</h2><ul class="task-list">
+<li><p><label><input data-f="btck.86" type="checkbox"/>Nêu đúng nguồn, ngày chốt, phạm
+vi và trách nhiệm.</label></p></li>
+<li><p><label><input data-f="btck.87" type="checkbox"/>Có bản ghi danh mục, hai mục từ
+điển, sáu nhóm vấn đề và quy trình kiểm chứng hai lỗi.</label></p></li>
+<li><p><label><input data-f="btck.88" type="checkbox"/>Công thức, mẫu số, phần loại trừ
+và giới hạn khớp nhau.</label></p></li>
+<li><p><label><input data-f="btck.89" type="checkbox"/>Tách rõ ba quyết định: chia sẻ,
+công bố mở, dùng AI.</label></p></li>
+<li><p><label><input data-f="btck.90" type="checkbox"/>Có ba việc ưu tiên, người phụ
+trách, sản phẩm và cách kiểm tra.</label></p></li>
+<li><p><label><input data-f="btck.91" type="checkbox"/>Căn cứ còn hiệu lực; có họ tên,
+đơn vị; không đưa dữ liệu công vụ thật vào bài.</label></p></li>
+</ul></section>
+<p class="done">Hết phiếu BTCK. Bấm <b>Tải bản lưu</b> để giữ một bản, và <b>In / Lưu PDF</b> khi giảng viên yêu cầu nộp.</p>
+</main>
+<script>const APP="qtdl-phieu-rg",VER=1,PAGES={"bt1-1": {"code": "BT1.1", "title": "Yêu cầu cung cấp dữ liệu phục vụ báo cáo liên đơn vị", "nf": 25, "day": "1", "file": "bt1-1.html", "form": "40 phút", "product": "Phân tích yêu cầu cung cấp dữ liệu liên đơn vị", "meta": "Ngày 1 · 40 phút"}, "bt1-2": {"code": "BT1.2", "title": "Ba tình huống thường gặp ở cơ quan, đơn vị", "nf": 15, "day": "1", "file": "bt1-2.html", "form": "30 phút", "product": "Ba tình huống thường gặp ở cơ quan, đơn vị: văn bản nói gì - đúng chưa - cải thiện từ ngày mai", "meta": "Ngày 1 · 30 phút"}, "bt2-1": {"code": "BT2.1", "title": "Mô tả bộ dữ liệu, trường dữ liệu và điểm kiểm soát vòng đời", "nf": 28, "day": "2", "file": "bt2-1.html", "form": "35 phút", "product": "Mô tả bộ dữ liệu, trường dữ liệu, vòng đời", "meta": "Ngày 2 · 35 phút"}, "bt2-2": {"code": "BT2.2", "title": "Chuẩn hóa trích đoạn danh mục dữ liệu tỉnh Sơn La", "nf": 16, "day": "2", "file": "bt2-2.html", "form": "25 phút", "product": "Chuẩn hóa trích đoạn danh mục dữ liệu thật", "meta": "Ngày 2 · 25 phút"}, "bt3-1": {"code": "BT3.1", "title": "Phát hiện vấn đề chất lượng và đề xuất xử lý tại nguồn", "nf": 43, "day": "3", "file": "bt3-1.html", "form": "40 phút", "product": "Phát hiện vấn đề chất lượng, đề xuất xử lý tại nguồn", "meta": "Ngày 3 · 40 phút"}, "bt3-2": {"code": "BT3.2", "title": "Phối hợp kiểm soát trước khi chia sẻ và sử dụng dữ liệu", "nf": 31, "day": "3", "file": "bt3-2.html", "form": "35 phút", "product": "Phương án phối hợp trước khi chia sẻ", "meta": "Ngày 3 · 35 phút"}, "bt4-1": {"code": "BT4.1", "title": "Lựa chọn phương án chia sẻ, công bố và dùng AI cho báo cáo tiến độ", "nf": 19, "day": "4", "file": "bt4-1.html", "form": "45 phút", "product": "Chọn phương án chia sẻ, công bố và dùng AI", "meta": "Ngày 4 · 45 phút"}, "bt4-2": {"code": "BT4.2", "title": "Chia sẻ an toàn và xử lý sự cố", "nf": 9, "day": "4", "file": "bt4-2.html", "form": "25 phút", "product": "Ba tình huống chia sẻ an toàn và xử lý sự cố", "meta": "Ngày 4 · 25 phút"}, "btck": {"code": "BTCK", "title": "Phương án quản trị và sử dụng dữ liệu theo dõi giải quyết hồ sơ", "nf": 91, "day": "Cuối khóa", "file": "btck.html", "form": "Nộp ngày kết thúc khóa", "product": "Phiếu phương án quản trị và sử dụng dữ liệu (5 bước), làm cá nhân", "meta": "Làm cá nhân · nộp vào ngày kết thúc khóa học"}};
+{
+const P = document.body.dataset.page;
+const K = k => APP + '.' + VER + '.' + k;
+const ls = {
+  get(k) { try { return JSON.parse(localStorage.getItem(K(k)) || 'null'); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(K(k), JSON.stringify(v)); return true; } catch (e) { return false; } },
+  del(k) { try { localStorage.removeItem(K(k)); } catch (e) {} }
+};
+const fields = [...document.querySelectorAll('[data-f]')];
+const gfields = [...document.querySelectorAll('[data-g]')];
+const isWork = fields.length > 0;
+const val = el => el.type === 'checkbox' ? el.checked : el.value;
+const setv = (el, v) => { if (el.type === 'checkbox') el.checked = !!v; else el.value = v ?? ''; };
+const grow = t => { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function collect() { const o = {}; fields.forEach(f => { const v = val(f); if (v !== '' && v !== false) o[f.dataset.f] = v; }); return o; }
+function showSaved(ok) {
+  const t = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+  document.querySelectorAll('.saved').forEach(s => s.textContent = ok ? 'Đã tự lưu lúc ' + t : 'Trình duyệt không cho lưu - hãy bấm Tải bản lưu');
+}
+let tm = null, dirty = false;
+function saveNow() {
+  clearTimeout(tm); tm = null; let ok = true;
+  if (isWork) ok = ls.set('p:' + P, { t: Date.now(), v: collect() });
+  if (gfields.length) { const g = {}; gfields.forEach(f => { if (f.value.trim()) g[f.dataset.g] = f.value; }); ok = ls.set('group', g) && ok; }
+  showSaved(ok); dirty = false;
+}
+function later() { dirty = true; clearTimeout(tm); tm = setTimeout(saveNow, 400); }
+
+/* nạp bài làm đã lưu */
+const st = ls.get('p:' + P);
+if (st && st.v) fields.forEach(f => { if (f.dataset.f in st.v) setv(f, st.v[f.dataset.f]); });
+const grp = ls.get('group') || {};
+gfields.forEach(f => { if (grp[f.dataset.g]) f.value = grp[f.dataset.g]; });
+document.querySelectorAll('textarea').forEach(t => { grow(t); t.addEventListener('input', () => grow(t)); });
+addEventListener('resize', () => document.querySelectorAll('textarea').forEach(grow));
+
+document.addEventListener('input', e => { if (e.target.matches('[data-f],[data-g]')) { later(); score(); } });
+document.addEventListener('change', e => {
+  if (e.target.matches('[data-f]')) { later(); score(); }
+  if (e.target.matches('input[data-act=import]') && e.target.files[0]) { importData(e.target.files[0]); e.target.value = ''; }
+});
+addEventListener('pagehide', () => { if (dirty) saveNow(); });
+addEventListener('beforeunload', () => { if (dirty) saveNow(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && dirty) saveNow(); });
+
+/* ô thông tin nhóm ở đầu phiếu */
+const gb = document.querySelector('.grp');
+if (gb) {
+  const L = [['hoten', 'Họ và tên'], ['donvi', 'Đơn vị']];
+  if (Object.keys(grp).length) gb.innerHTML = '<dl>' + L.filter(([k]) => grp[k]).map(([k, l]) => `<div><dt>${l}</dt><dd>${esc(grp[k])}</dd></div>`).join('') + '</dl><a class="edit" href="index.html#hoc-vien">Sửa</a>';
+  else gb.innerHTML = '<p class="warnbox">Chưa có họ tên và đơn vị. <a href="index.html#hoc-vien">Nhập ở trang chính</a> trước khi điền, để phiếu in ra có tên người làm.</p>';
+}
+
+/* bảng chấm điểm có trọng số: đóng góp = điểm x trọng số, quy về thang 100 */
+function score() {
+  document.querySelectorAll('table[data-score]').forEach(tb => {
+    const hs = [...tb.querySelectorAll('thead th')].map(t => t.textContent.trim());
+    const wi = hs.indexOf('Trọng số'), pi = hs.findIndex(h => h.startsWith('Điểm')), ci = hs.indexOf('Đóng góp');
+    const rows = [...tb.querySelectorAll('tbody tr')]; let tot = 0, n = 0;
+    rows.forEach(tr => {
+      const c = tr.children, w = parseFloat(c[wi].textContent.replace(',', '.')) / 100;
+      const p = parseFloat((c[pi].querySelector('input').value || '').replace(',', '.'));
+      const o = c[ci].querySelector('output');
+      if (!isNaN(p) && !isNaN(w) && p >= 0 && p <= 10) { const v = Math.round(p * w * 1000) / 100; o.textContent = v.toLocaleString('vi-VN'); tot += v; n++; } else o.textContent = '';
+    });
+    const t = tb.querySelector('output.total');
+    if (t) t.textContent = n ? `${(Math.round(tot * 10) / 10).toLocaleString('vi-VN')} điểm · loại ${tot >= 85 ? 'A' : tot >= 60 ? 'B' : 'C'}${n < rows.length ? ` (mới chấm ${n}/${rows.length})` : ''}` : '';
+  });
+}
+score();
+
+/* trang chính: tiến độ từng phiếu */
+document.querySelectorAll('.card[data-p]').forEach(c => {
+  const p = c.dataset.p, nf = (PAGES[p] || {}).nf || 0, s = ls.get('p:' + p), k = s && s.v ? Object.keys(s.v).length : 0;
+  c.querySelector('.pr i').style.width = nf ? Math.min(100, k / nf * 100) + '%' : '0';
+  c.querySelector('.pn').textContent = nf ? (k ? `Đã điền ${k}/${nf} ô` : `${nf} ô cần điền`) : 'Chỉ đọc';
+});
+
+/* tải và mở bản lưu */
+function allData() {
+  if (dirty) saveNow();
+  const o = { app: APP, ver: VER, created: new Date().toISOString(), group: ls.get('group') || {}, pages: {} };
+  Object.keys(PAGES).forEach(p => { const s = ls.get('p:' + p); if (s && s.v && Object.keys(s.v).length) o.pages[p] = s; });
+  return o;
+}
+function fname(g) {
+  const d = new Date(), z = n => String(n).padStart(2, '0');
+  const nm = String(g.hoten || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^0-9A-Za-z]+/g, '_').replace(/^_|_$/g, '');
+  return `QTDL_ban_luu_${nm || 'hoc_vien'}_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}.json`;
+}
+function exportData() {
+  const o = allData(), b = new Blob([JSON.stringify(o, null, 1)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = fname(o.group);
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+function importData(file) {
+  const r = new FileReader();
+  r.onload = () => {
+    let o = null; try { o = JSON.parse(r.result); } catch (e) {}
+    if (!o || o.app !== APP || typeof o.pages !== 'object') { alert('File này không phải bản lưu của Phiếu thực hành Quản trị dữ liệu. Trang không thay đổi gì.'); return; }
+    const names = Object.keys(o.pages).filter(p => PAGES[p]).map(p => PAGES[p].code);
+    const when = new Date(o.created).toLocaleString('vi-VN');
+    if (!confirm(`Bản lưu tạo lúc ${when}${o.group && o.group.hoten ? ', của ' + o.group.hoten : ''}.\nGồm: họ tên, đơn vị${names.length ? ', ' + names.join(', ') : ''}.\n\nGhi đè lên bài làm đang có trên máy này?`)) return;
+    ls.set('group', o.group || {});
+    Object.entries(o.pages).forEach(([p, s]) => { if (PAGES[p] && s && s.v) ls.set('p:' + p, s); });
+    dirty = false; location.reload();
+  };
+  r.readAsText(file);
+}
+
+/* in: chép nội dung ô nhập ra khối in được */
+function mirror() {
+  document.querySelectorAll('textarea').forEach(t => {
+    let d = t.nextElementSibling;
+    if (!d || !d.classList.contains('pv')) { d = document.createElement('div'); d.className = 'pv'; t.after(d); }
+    d.textContent = t.value;
+  });
+  document.querySelectorAll('input.inl,input.num').forEach(i => i.setAttribute('value', i.value));
+  document.querySelectorAll('select').forEach(s => [...s.options].forEach(o => o.toggleAttribute('selected', o.selected)));
+}
+addEventListener('beforeprint', mirror);
+
+/* ẩn / hiện ví dụ (nhớ lựa chọn trên máy) */
+function exMode(hide) {
+  document.body.classList.toggle('noex', hide);
+  document.querySelectorAll('[data-act=ex]').forEach(b => { b.textContent = hide ? 'Hiện ví dụ' : 'Ẩn ví dụ'; b.setAttribute('aria-pressed', hide ? 'true' : 'false'); });
+}
+exMode(!!ls.get('noex'));
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b || b.tagName === 'INPUT') return;
+  const a = b.dataset.act;
+  if (a === 'ex') { const h = !document.body.classList.contains('noex'); exMode(h); ls.set('noex', h); return; }
+  if (a === 'print') { if (dirty) saveNow(); mirror(); window.print(); }
+  else if (a === 'export') exportData();
+  else if (a === 'clear') {
+    if (confirm('Xóa toàn bộ nội dung đã điền trong phiếu này? Nên bấm Tải bản lưu trước khi xóa.')) {
+      fields.forEach(f => setv(f, '')); document.querySelectorAll('textarea').forEach(grow); ls.del('p:' + P); score(); showSaved(true);
+    }
+  } else if (a === 'cleargroup') {
+    if (confirm('Xóa họ tên và đơn vị trên máy này?')) { gfields.forEach(f => f.value = ''); ls.del('group'); showSaved(true); }
+  }
+});
+}
+
+</script>
+</body></html>

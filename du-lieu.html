@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bộ dữ liệu dùng chung (T2-12)</title>
+<style>/* VOICE: phiếu công vụ rõ ràng, tin cậy; IDEA: tờ phiếu giấy của lớp học được số hóa;
+   PICTURE: chính các bảng điền; COLOUR: màu theo ngày học như bộ slide; TYPE: Arial; LAYOUT: một cột đọc, thanh công cụ trên cùng */
+:root{color-scheme:light;--ink:#14213D;--mute:#5E6778;--line:#D5DBE5;--bg:#F4F5F7;--paper:#fff;--acc:#1F4E8C;--soft:#E3EAF4;--warn:#B42318}
+.d1{--acc:#1F4E8C;--soft:#E3EAF4}.d2{--acc:#2F7D5B;--soft:#E1EFE8}.d3{--acc:#6A4C9C;--soft:#ECE6F4}.d4{--acc:#B5531C;--soft:#F6E6DB}.d5{--acc:#14213D;--soft:#E6E8EE}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Arial,Helvetica,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+b,strong,th,h1,h2,h3,dt{font-weight:700}b b,b strong,strong b,strong strong{font-weight:inherit}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px max(3vw,12px);background:#14213D;color:#fff}
+.bar .sp{flex:1}
+.bar .saved{color:#C9D3E6;font-size:14px;margin-right:4px}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:1px solid #C9D3E6;border-radius:8px;background:#fff;color:#14213D;font:600 15px Arial,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.bar .btn{background:transparent;color:#fff;border-color:#4A5A7A}
+.btn:hover{border-color:var(--acc)}.bar .btn:hover{background:#24345A}
+.btn.pri{background:#14213D;color:#fff;border-color:#14213D}
+.btn.warn{color:var(--warn)}.bar .btn.warn{color:#FFC9C2}
+.btn:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #F2B705;outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:24px max(4vw,14px) 64px}
+.ph,.hero{background:var(--paper);border-top:8px solid var(--acc);border-radius:12px;padding:22px 26px;margin-bottom:16px;box-shadow:0 1px 3px rgba(20,33,61,.08)}
+.kicker{margin:0 0 6px;color:var(--mute);font-size:14px}
+h1{margin:0;font-size:clamp(24px,3.4vw,34px);line-height:1.15;text-wrap:balance}
+h1 .code{color:var(--acc)}
+.meta{margin:8px 0 0;color:var(--mute);font-size:15px}
+.lead{margin:10px 0 0;max-width:70ch}
+.sec{background:var(--paper);border-radius:12px;padding:20px 26px;margin:0 0 16px;box-shadow:0 1px 3px rgba(20,33,61,.08)}
+.sec>h2{margin:0 0 12px;font-size:22px;color:var(--acc)}
+.sec h3{font-size:18px;margin:18px 0 8px}
+.sec p{margin:0 0 10px;text-align:justify}
+.hint{color:var(--mute)}
+.grp{margin:0 0 16px;background:var(--soft);border-radius:12px;padding:12px 18px;position:relative}
+.grp dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 18px;margin:0}
+.grp dt{font-size:13px;color:var(--mute);font-weight:600}.grp dd{margin:0;font-weight:700}
+.grp .edit{position:absolute;right:14px;top:10px;font-size:14px}
+.warnbox{margin:0;color:#7A2E0E}
+.toc{background:var(--paper);border-radius:12px;padding:12px 18px;margin:0 0 16px;font-size:15px}
+.toc ol{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0 0;padding:0;list-style:none}
+.toc b{color:var(--mute);font-size:13px}
+.ref{font-size:15px;margin:-4px 0 16px}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:15px;background:#fff}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+thead th{background:var(--soft);text-align:center;vertical-align:middle}
+td.c,th.c{text-align:center}.nw{white-space:nowrap}
+tbody td:first-child{font-weight:600}
+table.steps td:first-child{font-weight:700;color:var(--acc)}
+tfoot td{font-weight:700;background:var(--soft)}
+.tblwrap{overflow-x:auto}
+textarea,input.inl,select,.gform input{font:16px/1.45 Arial,sans-serif;color:var(--ink)}
+td textarea{display:block;width:100%;min-height:44px;border:0;border-radius:4px;background:#FAFBFD;padding:6px;resize:vertical;overflow:hidden}
+td textarea:hover{background:#F1F4FA}
+textarea.big{display:block;width:100%;min-height:96px;border:1px solid var(--line);border-radius:8px;background:#FAFBFD;padding:10px;margin:0 0 12px;resize:vertical;overflow:hidden}
+input.inl{border:0;border-bottom:2px solid var(--acc);background:#FAFBFD;padding:2px 6px;max-width:100%}
+select{min-height:40px;width:100%;border:1px solid var(--line);border-radius:6px;background:#fff;padding:4px}
+input.num{width:5em;min-height:40px;font-size:16px;text-align:center;border:1px solid var(--line);border-radius:6px}
+output{font-weight:700}
+.task-list{list-style:none;padding-left:0}.task-list label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.task-list input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--acc)}
+.done{color:var(--mute);font-size:15px}
+.pv{display:none}
+tr.ex td{background:#FFF4D6;color:#5A5A5A;font-style:italic;font-weight:400}
+p.ex{background:#FFF4D6;border-left:4px solid #D9A21B;border-radius:6px;padding:6px 12px;color:#4A4A4A;font-size:15px;text-align:left}
+p.ex strong{font-style:normal;color:#7A5A00}
+body.noex .ex{display:none}
+/* trang chính */
+.gform{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}
+.gform label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
+.gform label.w{grid-column:1/-1}
+.gform input,.gform textarea{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#FAFBFD;color:var(--ink);font-weight:400}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.row .saved{color:var(--mute);font-size:14px;flex:1}
+h3.day{margin:18px 0 8px;font-size:16px;color:var(--acc)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.card{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:10px;text-decoration:none;color:var(--ink);background:#fff}
+.card:hover{background:var(--soft)}
+.card .code{font-weight:700;color:var(--acc)}.card .t{font-weight:600;line-height:1.3}.card .m,.card .pn{font-size:13px;color:var(--mute)}
+.card .pr{height:6px;background:#EEF0F4;border-radius:3px;overflow:hidden;margin-top:4px}.card .pr i{display:block;height:100%;width:0;background:var(--acc)}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600}
+@media(max-width:720px){.bar{position:static}.sec,.ph,.hero{padding:16px}body{font-size:16px}
+ .tblwrap table{min-width:560px}}
+@media print{
+ @page{size:A4;margin:14mm 12mm}
+ body{background:#fff;font-size:11.5pt}
+ .bar,.toc,.ref,.done,.btn,.grp .edit,details,#sao-luu,.ex{display:none!important}
+ .wrap{max-width:none;padding:0}.sec,.ph,.hero,.grp{box-shadow:none;border-radius:0;padding:6px 0;margin:0 0 8px}
+ .ph{border-top:3px solid var(--acc)}
+ .grp{border:1px solid #999;padding:6px 10px}
+ textarea{display:none!important}.pv{display:block;white-space:pre-wrap;min-height:1.4em}
+ td .pv{min-height:2.6em}textarea.big+.pv{border:1px solid #999;min-height:5em;padding:4px 6px;margin-bottom:8px}
+ tr{break-inside:avoid}h2,h3{break-after:avoid}
+ select{border:0;appearance:none;-webkit-appearance:none;padding:0}
+ input.num{border:0}
+}
+</style></head>
+<body data-page="du-lieu">
+<div class="bar"><a class="btn" href="index.html">← Trang chính</a><span class="sp"></span><button class="btn" data-act="print">In / Lưu PDF</button></div>
+<main class="wrap d2"><header class="ph"><p class="kicker">Quản trị dữ liệu trong cơ quan nhà nước · Tài liệu dùng chung</p>
+<h1>Bộ dữ liệu dùng chung (T2-12)</h1><p class="meta">Dùng cho BT1.1, BT2.1, BT3.1, BT3.2, BT4.1. Chỉ để đọc, không cần điền.</p></header>
+<section class="sec"><p><strong>DS-HS-20261016, phiên bản 1.0, ngày chốt 16/10/2026.</strong>
+Toàn bộ mã, đơn vị và thời hạn là giả định phục vụ học tập, không phải
+dữ liệu cá nhân thật hay thời hạn thủ tục theo pháp luật. Một dòng biểu
+diễn trạng thái mới nhất của một hồ sơ tại ngày chốt.</p>
+<div class="tblwrap"><table class="grid">
+<colgroup>
+<col style="width: 13%"/>
+<col style="width: 14%"/>
+<col style="width: 19%"/>
+<col style="width: 14%"/>
+<col style="width: 19%"/>
+<col style="width: 18%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>ma_ho_so</strong></th>
+<th><strong>ma_don_vi</strong></th>
+<th><strong>ngay_tiep_nhan</strong></th>
+<th><strong>han_xu_ly</strong></th>
+<th><strong>ngay_hoan_thanh</strong></th>
+<th><strong>trang_thai</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HS01</td>
+<td>DV-A</td>
+<td>2026-10-01</td>
+<td>2026-10-08</td>
+<td>2026-10-06</td>
+<td>HOAN_THANH</td>
+</tr>
+<tr class="even">
+<td>HS02</td>
+<td>DV-A</td>
+<td>2026-10-02</td>
+<td>2026-10-09</td>
+<td>-</td>
+<td>DANG_XU_LY</td>
+</tr>
+<tr class="odd">
+<td>HS03</td>
+<td>DV-B</td>
+<td>2026-10-03</td>
+<td>2026-10-10</td>
+<td>2026-10-12</td>
+<td>HOAN_THANH</td>
+</tr>
+<tr class="even">
+<td>HS03</td>
+<td>DV-B</td>
+<td>2026-10-03</td>
+<td>2026-10-10</td>
+<td>2026-10-12</td>
+<td>HOAN_THANH</td>
+</tr>
+<tr class="odd">
+<td>HS04</td>
+<td>DV-B</td>
+<td>-</td>
+<td>2026-10-11</td>
+<td>-</td>
+<td>DANG_XU_LY</td>
+</tr>
+<tr class="even">
+<td>HS05</td>
+<td>DV-C</td>
+<td>2026-10-04</td>
+<td>2026-10-11</td>
+<td>2026-10-03</td>
+<td>HOAN_THANH</td>
+</tr>
+<tr class="odd">
+<td>HS06</td>
+<td>DV-X</td>
+<td>2026-10-05</td>
+<td>2026-10-12</td>
+<td>-</td>
+<td>DANG_XU_LY</td>
+</tr>
+<tr class="even">
+<td>HS07</td>
+<td>DV-A</td>
+<td>2026-10-06</td>
+<td>2026-10-13</td>
+<td>2026-10-10</td>
+<td>DANG_XU_LY</td>
+</tr>
+<tr class="odd">
+<td>HS08</td>
+<td>DV-B</td>
+<td>2026-10-07</td>
+<td>2026-10-14</td>
+<td>-</td>
+<td>HOAN_THANH</td>
+</tr>
+<tr class="even">
+<td>HS09</td>
+<td>DV-C</td>
+<td>2026-10-08</td>
+<td>2026-10-15</td>
+<td>2026-10-15</td>
+<td>HOAN_THANH</td>
+</tr>
+<tr class="odd">
+<td>HS10</td>
+<td>DV-C</td>
+<td>2026-10-08</td>
+<td>2026-10-15</td>
+<td>-</td>
+<td>DANG_XU_LY</td>
+</tr>
+</tbody>
+</table></div>
+<p>"-" là giá trị trống. Ngày chốt và phiên bản là siêu dữ liệu của cả
+bộ, không phải hai cột mới.</p>
+<p><strong>Quy ước nghiệp vụ dùng để kiểm tra:</strong></p>
+<ol type="1">
+<li><p>Mã hồ sơ không trống và duy nhất trong bản đã chuẩn hóa.</p></li>
+<li><p>Mã đơn vị thuộc danh mục DV-A, DV-B, DV-C.</p></li>
+<li><p>Ngày tiếp nhận, hạn xử lý và trạng thái là bắt buộc.</p></li>
+<li><p>Ngày theo định dạng YYYY-MM-DD; ngày tiếp nhận không sau hạn xử
+lý.</p></li>
+<li><p>HOAN_THANH phải có ngày hoàn thành, và ngày này không trước ngày
+tiếp nhận.</p></li>
+<li><p>DANG_XU_LY để trống ngày hoàn thành.</p></li>
+<li><p>Hoàn thành đúng hạn khi ngày hoàn thành không sau hạn xử lý; mẫu
+số là hồ sơ đã hoàn thành đủ điều kiện tính.</p></li>
+<li><p>Đang xử lý quá hạn khi hạn xử lý trước ngày chốt; xét theo ngày,
+không quy đổi ngày làm việc hay gia hạn.</p></li>
+</ol></section></main>
+<script>const APP="qtdl-phieu-rg",VER=1,PAGES={"bt1-1": {"code": "BT1.1", "title": "Yêu cầu cung cấp dữ liệu phục vụ báo cáo liên đơn vị", "nf": 25, "day": "1", "file": "bt1-1.html", "form": "40 phút", "product": "Phân tích yêu cầu cung cấp dữ liệu liên đơn vị", "meta": "Ngày 1 · 40 phút"}, "bt1-2": {"code": "BT1.2", "title": "Ba tình huống thường gặp ở cơ quan, đơn vị", "nf": 15, "day": "1", "file": "bt1-2.html", "form": "30 phút", "product": "Ba tình huống thường gặp ở cơ quan, đơn vị: văn bản nói gì - đúng chưa - cải thiện từ ngày mai", "meta": "Ngày 1 · 30 phút"}, "bt2-1": {"code": "BT2.1", "title": "Mô tả bộ dữ liệu, trường dữ liệu và điểm kiểm soát vòng đời", "nf": 28, "day": "2", "file": "bt2-1.html", "form": "35 phút", "product": "Mô tả bộ dữ liệu, trường dữ liệu, vòng đời", "meta": "Ngày 2 · 35 phút"}, "bt2-2": {"code": "BT2.2", "title": "Chuẩn hóa trích đoạn danh mục dữ liệu tỉnh Sơn La", "nf": 16, "day": "2", "file": "bt2-2.html", "form": "25 phút", "product": "Chuẩn hóa trích đoạn danh mục dữ liệu thật", "meta": "Ngày 2 · 25 phút"}, "bt3-1": {"code": "BT3.1", "title": "Phát hiện vấn đề chất lượng và đề xuất xử lý tại nguồn", "nf": 43, "day": "3", "file": "bt3-1.html", "form": "40 phút", "product": "Phát hiện vấn đề chất lượng, đề xuất xử lý tại nguồn", "meta": "Ngày 3 · 40 phút"}, "bt3-2": {"code": "BT3.2", "title": "Phối hợp kiểm soát trước khi chia sẻ và sử dụng dữ liệu", "nf": 31, "day": "3", "file": "bt3-2.html", "form": "35 phút", "product": "Phương án phối hợp trước khi chia sẻ", "meta": "Ngày 3 · 35 phút"}, "bt4-1": {"code": "BT4.1", "title": "Lựa chọn phương án chia sẻ, công bố và dùng AI cho báo cáo tiến độ", "nf": 19, "day": "4", "file": "bt4-1.html", "form": "45 phút", "product": "Chọn phương án chia sẻ, công bố và dùng AI", "meta": "Ngày 4 · 45 phút"}, "bt4-2": {"code": "BT4.2", "title": "Chia sẻ an toàn và xử lý sự cố", "nf": 9, "day": "4", "file": "bt4-2.html", "form": "25 phút", "product": "Ba tình huống chia sẻ an toàn và xử lý sự cố", "meta": "Ngày 4 · 25 phút"}, "btck": {"code": "BTCK", "title": "Phương án quản trị và sử dụng dữ liệu theo dõi giải quyết hồ sơ", "nf": 91, "day": "Cuối khóa", "file": "btck.html", "form": "Nộp ngày kết thúc khóa", "product": "Phiếu phương án quản trị và sử dụng dữ liệu (5 bước), làm cá nhân", "meta": "Làm cá nhân · nộp vào ngày kết thúc khóa học"}};
+{
+const P = document.body.dataset.page;
+const K = k => APP + '.' + VER + '.' + k;
+const ls = {
+  get(k) { try { return JSON.parse(localStorage.getItem(K(k)) || 'null'); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(K(k), JSON.stringify(v)); return true; } catch (e) { return false; } },
+  del(k) { try { localStorage.removeItem(K(k)); } catch (e) {} }
+};
+const fields = [...document.querySelectorAll('[data-f]')];
+const gfields = [...document.querySelectorAll('[data-g]')];
+const isWork = fields.length > 0;
+const val = el => el.type === 'checkbox' ? el.checked : el.value;
+const setv = (el, v) => { if (el.type === 'checkbox') el.checked = !!v; else el.value = v ?? ''; };
+const grow = t => { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function collect() { const o = {}; fields.forEach(f => { const v = val(f); if (v !== '' && v !== false) o[f.dataset.f] = v; }); return o; }
+function showSaved(ok) {
+  const t = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+  document.querySelectorAll('.saved').forEach(s => s.textContent = ok ? 'Đã tự lưu lúc ' + t : 'Trình duyệt không cho lưu - hãy bấm Tải bản lưu');
+}
+let tm = null, dirty = false;
+function saveNow() {
+  clearTimeout(tm); tm = null; let ok = true;
+  if (isWork) ok = ls.set('p:' + P, { t: Date.now(), v: collect() });
+  if (gfields.length) { const g = {}; gfields.forEach(f => { if (f.value.trim()) g[f.dataset.g] = f.value; }); ok = ls.set('group', g) && ok; }
+  showSaved(ok); dirty = false;
+}
+function later() { dirty = true; clearTimeout(tm); tm = setTimeout(saveNow, 400); }
+
+/* nạp bài làm đã lưu */
+const st = ls.get('p:' + P);
+if (st && st.v) fields.forEach(f => { if (f.dataset.f in st.v) setv(f, st.v[f.dataset.f]); });
+const grp = ls.get('group') || {};
+gfields.forEach(f => { if (grp[f.dataset.g]) f.value = grp[f.dataset.g]; });
+document.querySelectorAll('textarea').forEach(t => { grow(t); t.addEventListener('input', () => grow(t)); });
+addEventListener('resize', () => document.querySelectorAll('textarea').forEach(grow));
+
+document.addEventListener('input', e => { if (e.target.matches('[data-f],[data-g]')) { later(); score(); } });
+document.addEventListener('change', e => {
+  if (e.target.matches('[data-f]')) { later(); score(); }
+  if (e.target.matches('input[data-act=import]') && e.target.files[0]) { importData(e.target.files[0]); e.target.value = ''; }
+});
+addEventListener('pagehide', () => { if (dirty) saveNow(); });
+addEventListener('beforeunload', () => { if (dirty) saveNow(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && dirty) saveNow(); });
+
+/* ô thông tin nhóm ở đầu phiếu */
+const gb = document.querySelector('.grp');
+if (gb) {
+  const L = [['hoten', 'Họ và tên'], ['donvi', 'Đơn vị']];
+  if (Object.keys(grp).length) gb.innerHTML = '<dl>' + L.filter(([k]) => grp[k]).map(([k, l]) => `<div><dt>${l}</dt><dd>${esc(grp[k])}</dd></div>`).join('') + '</dl><a class="edit" href="index.html#hoc-vien">Sửa</a>';
+  else gb.innerHTML = '<p class="warnbox">Chưa có họ tên và đơn vị. <a href="index.html#hoc-vien">Nhập ở trang chính</a> trước khi điền, để phiếu in ra có tên người làm.</p>';
+}
+
+/* bảng chấm điểm có trọng số: đóng góp = điểm x trọng số, quy về thang 100 */
+function score() {
+  document.querySelectorAll('table[data-score]').forEach(tb => {
+    const hs = [...tb.querySelectorAll('thead th')].map(t => t.textContent.trim());
+    const wi = hs.indexOf('Trọng số'), pi = hs.findIndex(h => h.startsWith('Điểm')), ci = hs.indexOf('Đóng góp');
+    const rows = [...tb.querySelectorAll('tbody tr')]; let tot = 0, n = 0;
+    rows.forEach(tr => {
+      const c = tr.children, w = parseFloat(c[wi].textContent.replace(',', '.')) / 100;
+      const p = parseFloat((c[pi].querySelector('input').value || '').replace(',', '.'));
+      const o = c[ci].querySelector('output');
+      if (!isNaN(p) && !isNaN(w) && p >= 0 && p <= 10) { const v = Math.round(p * w * 1000) / 100; o.textContent = v.toLocaleString('vi-VN'); tot += v; n++; } else o.textContent = '';
+    });
+    const t = tb.querySelector('output.total');
+    if (t) t.textContent = n ? `${(Math.round(tot * 10) / 10).toLocaleString('vi-VN')} điểm · loại ${tot >= 85 ? 'A' : tot >= 60 ? 'B' : 'C'}${n < rows.length ? ` (mới chấm ${n}/${rows.length})` : ''}` : '';
+  });
+}
+score();
+
+/* trang chính: tiến độ từng phiếu */
+document.querySelectorAll('.card[data-p]').forEach(c => {
+  const p = c.dataset.p, nf = (PAGES[p] || {}).nf || 0, s = ls.get('p:' + p), k = s && s.v ? Object.keys(s.v).length : 0;
+  c.querySelector('.pr i').style.width = nf ? Math.min(100, k / nf * 100) + '%' : '0';
+  c.querySelector('.pn').textContent = nf ? (k ? `Đã điền ${k}/${nf} ô` : `${nf} ô cần điền`) : 'Chỉ đọc';
+});
+
+/* tải và mở bản lưu */
+function allData() {
+  if (dirty) saveNow();
+  const o = { app: APP, ver: VER, created: new Date().toISOString(), group: ls.get('group') || {}, pages: {} };
+  Object.keys(PAGES).forEach(p => { const s = ls.get('p:' + p); if (s && s.v && Object.keys(s.v).length) o.pages[p] = s; });
+  return o;
+}
+function fname(g) {
+  const d = new Date(), z = n => String(n).padStart(2, '0');
+  const nm = String(g.hoten || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^0-9A-Za-z]+/g, '_').replace(/^_|_$/g, '');
+  return `QTDL_ban_luu_${nm || 'hoc_vien'}_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}.json`;
+}
+function exportData() {
+  const o = allData(), b = new Blob([JSON.stringify(o, null, 1)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = fname(o.group);
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+function importData(file) {
+  const r = new FileReader();
+  r.onload = () => {
+    let o = null; try { o = JSON.parse(r.result); } catch (e) {}
+    if (!o || o.app !== APP || typeof o.pages !== 'object') { alert('File này không phải bản lưu của Phiếu thực hành Quản trị dữ liệu. Trang không thay đổi gì.'); return; }
+    const names = Object.keys(o.pages).filter(p => PAGES[p]).map(p => PAGES[p].code);
+    const when = new Date(o.created).toLocaleString('vi-VN');
+    if (!confirm(`Bản lưu tạo lúc ${when}${o.group && o.group.hoten ? ', của ' + o.group.hoten : ''}.\nGồm: họ tên, đơn vị${names.length ? ', ' + names.join(', ') : ''}.\n\nGhi đè lên bài làm đang có trên máy này?`)) return;
+    ls.set('group', o.group || {});
+    Object.entries(o.pages).forEach(([p, s]) => { if (PAGES[p] && s && s.v) ls.set('p:' + p, s); });
+    dirty = false; location.reload();
+  };
+  r.readAsText(file);
+}
+
+/* in: chép nội dung ô nhập ra khối in được */
+function mirror() {
+  document.querySelectorAll('textarea').forEach(t => {
+    let d = t.nextElementSibling;
+    if (!d || !d.classList.contains('pv')) { d = document.createElement('div'); d.className = 'pv'; t.after(d); }
+    d.textContent = t.value;
+  });
+  document.querySelectorAll('input.inl,input.num').forEach(i => i.setAttribute('value', i.value));
+  document.querySelectorAll('select').forEach(s => [...s.options].forEach(o => o.toggleAttribute('selected', o.selected)));
+}
+addEventListener('beforeprint', mirror);
+
+/* ẩn / hiện ví dụ (nhớ lựa chọn trên máy) */
+function exMode(hide) {
+  document.body.classList.toggle('noex', hide);
+  document.querySelectorAll('[data-act=ex]').forEach(b => { b.textContent = hide ? 'Hiện ví dụ' : 'Ẩn ví dụ'; b.setAttribute('aria-pressed', hide ? 'true' : 'false'); });
+}
+exMode(!!ls.get('noex'));
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b || b.tagName === 'INPUT') return;
+  const a = b.dataset.act;
+  if (a === 'ex') { const h = !document.body.classList.contains('noex'); exMode(h); ls.set('noex', h); return; }
+  if (a === 'print') { if (dirty) saveNow(); mirror(); window.print(); }
+  else if (a === 'export') exportData();
+  else if (a === 'clear') {
+    if (confirm('Xóa toàn bộ nội dung đã điền trong phiếu này? Nên bấm Tải bản lưu trước khi xóa.')) {
+      fields.forEach(f => setv(f, '')); document.querySelectorAll('textarea').forEach(grow); ls.del('p:' + P); score(); showSaved(true);
+    }
+  } else if (a === 'cleargroup') {
+    if (confirm('Xóa họ tên và đơn vị trên máy này?')) { gfields.forEach(f => f.value = ''); ls.del('group'); showSaved(true); }
+  }
+});
+}
+
+</script>
+</body></html>
