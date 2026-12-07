@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BT2.1 - Mô tả bộ dữ liệu, trường dữ liệu và điểm kiểm soát vòng đời</title>
+<title>BT2.1 - Đọc sơ đồ nguồn và luồng dữ liệu</title>
 <style>/* VOICE: phiếu công vụ rõ ràng, tin cậy; IDEA: tờ phiếu giấy của lớp học được số hóa;
    PICTURE: chính các bảng điền; COLOUR: màu theo ngày học như bộ slide; TYPE: Arial; LAYOUT: một cột đọc, thanh công cụ trên cùng */
 :root{color-scheme:light;--ink:#14213D;--mute:#5E6778;--line:#D5DBE5;--bg:#F4F5F7;--paper:#fff;--acc:#1F4E8C;--soft:#E3EAF4;--warn:#B42318}
@@ -95,7 +95,7 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:600}
 </style></head>
 <body data-page="bt2-1">
 <div class="bar" role="toolbar" aria-label="Công cụ">
-<a class="btn" href="index.html">← Trang chính</a><a class="btn" href="bt1-2.html" title="Ba tình huống thường gặp ở cơ quan, đơn vị">← BT1.2</a><a class="btn" href="bt2-2.html" title="Chuẩn hóa trích đoạn danh mục dữ liệu tỉnh Sơn La">BT2.2 →</a>
+<a class="btn" href="index.html">← Trang chính</a><a class="btn" href="bt1-3.html" title="Ba tình huống thường gặp ở cơ quan, đơn vị">← BT1.3</a><a class="btn" href="bt2-2.html" title="Mô tả bộ dữ liệu, trường dữ liệu và điểm kiểm soát vòng đời">BT2.2 →</a>
 <span class="sp"></span><span class="saved" aria-live="polite"></span>
 <button class="btn" data-act="ex" aria-pressed="false">Ẩn ví dụ</button>
 <button class="btn" data-act="print">In / Lưu PDF</button>
@@ -104,150 +104,107 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:600}
 <button class="btn warn" data-act="clear">Xóa phiếu</button></div>
 <main class="wrap d2">
 <header class="ph"><p class="kicker">Quản trị dữ liệu trong cơ quan nhà nước · Phiếu thực hành</p>
-<h1><span class="code">BT2.1</span> Mô tả bộ dữ liệu, trường dữ liệu và điểm kiểm soát vòng đời</h1>
-<p class="meta">Ngày 2 · 35 phút · Sản phẩm: Mô tả bộ dữ liệu, trường dữ liệu, vòng đời</p></header>
+<h1><span class="code">BT2.1</span> Đọc sơ đồ nguồn và luồng dữ liệu</h1>
+<p class="meta">Ngày 2 · 30 phút · Sản phẩm: Đọc sơ đồ nguồn và luồng dữ liệu</p></header>
 <section class="grp" aria-label="Thông tin học viên"></section>
-<nav class="toc" aria-label="Mục lục"><b>Trong phiếu này</b><ol><li><a href="#thong-tin-chung">Thông tin chung</a></li><li><a href="#phan-a-ban-ghi-danh-muc-bo-du-lieu-f2-02">Phần A. Bản ghi danh mục bộ dữ liệu (F2-02)</a></li><li><a href="#phan-b-mo-ta-ba-truong">Phần B. Mô tả ba trường</a></li><li><a href="#phan-c-kiem-soat-vong-doi">Phần C. Kiểm soát vòng đời</a></li></ol></nav><p class="ref">Dùng chung bộ dữ liệu: <a href="du-lieu.html">Bộ dữ liệu dùng chung (T2-12)</a> · mở ở thẻ khác để vừa xem vừa điền.</p>
-<section class="sec" id="thong-tin-chung"><h2>Thông tin chung</h2><p><strong>Mục tiêu:</strong> lập bản mô tả ngắn đủ để người khác hiểu
-đúng bộ dữ liệu, vận dụng quy tắc liên trường và nhận diện điểm kiểm
-soát trong vòng đời. Không sửa bảng thô; ghi "cần xác minh" khi thiếu
-căn cứ; không bịa thời hạn lưu giữ.</p><h3 id="trinh-tu">Trình tự thực hiện</h3><table class="steps"><thead><tr><th class="c">Bước</th><th class="c">Thời gian</th><th>Việc cần làm</th></tr></thead><tbody><tr><td class="c">1</td><td class="c nw">5 phút</td><td>Đọc yêu cầu</td></tr><tr><td class="c">2</td><td class="c nw">8 phút</td><td>Phần A</td></tr><tr><td class="c">3</td><td class="c nw">8 phút</td><td>Phần B</td></tr><tr><td class="c">4</td><td class="c nw">6 phút</td><td>Phần C</td></tr><tr><td class="c">5</td><td class="c nw">3 phút</td><td>Trao đổi với người ngồi cạnh</td></tr><tr><td class="c">6</td><td class="c nw">5 phút</td><td>Giảng viên chốt</td></tr></tbody></table></section>
-<section class="sec" id="phan-a-ban-ghi-danh-muc-bo-du-lieu-f2-02"><h2>Phần A. Bản ghi danh mục bộ dữ liệu (F2-02)</h2><div class="tblwrap"><table class="grid">
+<nav class="toc" aria-label="Mục lục"><b>Trong phiếu này</b><ol><li><a href="#thong-tin-chung">Thông tin chung</a></li><li><a href="#phieu-f2-01">Phiếu F2-01</a></li></ol></nav><p class="ref">Dùng chung bộ dữ liệu: <a href="du-lieu.html">Bộ dữ liệu dùng chung (T2-12)</a> · mở ở thẻ khác để vừa xem vừa điền.</p>
+<section class="sec" id="thong-tin-chung"><h2>Thông tin chung</h2><p><strong>Mục tiêu:</strong> đọc sơ đồ để xác định nguồn, mức chi tiết,
+luồng trao đổi, trách nhiệm, điểm kiểm soát và câu hỏi còn thiếu; giải
+thích cách truy lỗi về nguồn.</p><p><strong>Tình huống.</strong> DV-A, DV-B, DV-C cập nhật hồ sơ trên hệ
+thống nghiệp vụ (N1). Bản DS-HS-20261016 (N3) được trích xuất tại ngày
+chốt: 11 dòng, 10 mã, chưa xác minh chất lượng. Đầu mối tổng hợp đối
+chiếu bảng mã (N2) tại bước kiểm tra (N4) rồi lập báo cáo cho người có
+quyền (N5). HS05 thuộc DV-C: tiếp nhận 2026-10-04, hạn 2026-10-11, hoàn
+thành 2026-10-03. Đề bài chưa chỉ định người phê duyệt sửa nguồn, người
+nhận cụ thể của báo cáo hay thời hạn lưu giữ.</p><h3 id="trinh-tu">Trình tự thực hiện</h3><table class="steps"><thead><tr><th class="c">Bước</th><th class="c">Thời gian</th><th>Việc cần làm</th></tr></thead><tbody><tr><td class="c">1</td><td class="c nw">5 phút</td><td>Đọc tình huống và chú giải luồng</td></tr><tr><td class="c">2</td><td class="c nw">15 phút</td><td>Trả lời 5 câu hỏi của phiếu F2-01</td></tr><tr><td class="c">3</td><td class="c nw">5 phút</td><td>Hai học viên trình bày</td></tr><tr><td class="c">4</td><td class="c nw">5 phút</td><td>Giảng viên chốt</td></tr></tbody></table><p><strong>Chú giải luồng (T2-10):</strong></p><div class="tblwrap"><table class="grid">
 <colgroup>
-<col style="width: 66%"/>
-<col style="width: 33%"/>
+<col style="width: 7%"/>
+<col style="width: 39%"/>
+<col style="width: 52%"/>
 </colgroup>
 <thead>
 <tr class="header">
-<th><strong>Thông tin cần ghi</strong></th>
+<th><strong>Mã</strong></th>
+<th><strong>Từ → Đến</strong></th>
 <th><strong>Nội dung</strong></th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd ex">
-<td><em>Ví dụ - Mã, tên, mục đích</em></td>
-<td><em>DS-HKD-2026Q3 · Danh sách hộ kinh doanh đã đăng ký · phục vụ báo
-cáo quý của phòng Kinh tế</em></td>
+<tr class="odd">
+<td>F1</td>
+<td>N1 hệ thống nghiệp vụ → N3 bản trích xuất</td>
+<td>Sáu trường; mã bộ, ngày chốt, phiên bản đi kèm mô tả</td>
 </tr>
 <tr class="even">
-<td>Mã, tên, mục đích</td>
-<td><textarea aria-label="Nội dung" data-f="bt2-1.1" rows="2"></textarea></td>
+<td>F2</td>
+<td>N2 bảng mã → N4 kiểm tra</td>
+<td>Danh mục đơn vị, trạng thái và định nghĩa</td>
 </tr>
 <tr class="odd">
-<td>Phạm vi và một dòng biểu diễn gì</td>
-<td><textarea aria-label="Nội dung" data-f="bt2-1.2" rows="2"></textarea></td>
+<td>F3</td>
+<td>N3 bản trích xuất → N4 kiểm tra</td>
+<td>11 dòng thô cùng siêu dữ liệu</td>
 </tr>
 <tr class="even">
-<td>Nguồn và người cần liên hệ, xác minh</td>
-<td><textarea aria-label="Nội dung" data-f="bt2-1.3" rows="2"></textarea></td>
+<td>F4</td>
+<td>N4 kiểm tra → N5 báo cáo</td>
+<td>Chỉ kết quả đủ điều kiện, kèm phạm vi, ngày chốt, giới hạn</td>
 </tr>
 <tr class="odd">
-<td>Ngày chốt và phiên bản</td>
-<td><textarea aria-label="Nội dung" data-f="bt2-1.4" rows="2"></textarea></td>
+<td>F5</td>
+<td>N4 kiểm tra → N1 đơn vị nghiệp vụ</td>
+<td>Yêu cầu xác minh: mã hồ sơ, vấn đề, giá trị quan sát</td>
 </tr>
 <tr class="even">
-<td>Cấu trúc, từ điển và bảng mã liên quan</td>
-<td><textarea aria-label="Nội dung" data-f="bt2-1.5" rows="2"></textarea></td>
-</tr>
-<tr class="odd">
-<td>Chất lượng, điều kiện sử dụng và lưu giữ</td>
-<td><textarea aria-label="Nội dung" data-f="bt2-1.6" rows="2"></textarea></td>
+<td>F6</td>
+<td>N1 nguồn đã xác minh → N3 bản trích xuất cập nhật</td>
+<td>Căn cứ, người thực hiện, nội dung đổi, phiên bản mới</td>
 </tr>
 </tbody>
-</table></div>
-<p class="ex"><em><strong>Ví dụ:</strong> trường ngay_cap của bảng hộ kinh doanh -
-ý nghĩa: ngày cấp giấy chứng nhận đăng ký; kiểu ngày, định dạng
-YYYY-MM-DD; bắt buộc khi trạng thái là "Đã cấp"; không sau ngày chốt và
-không trước ngày nộp hồ sơ; đầu mối xác minh: bộ phận một cửa.</em></p></section><section class="sec" id="phan-b-mo-ta-ba-truong"><h2>Phần B. Mô tả ba trường</h2><div class="tblwrap"><table class="grid" style="width:100%;">
+</table></div></section>
+<section class="sec" id="phieu-f2-01"><h2>Phiếu F2-01</h2><div class="tblwrap"><table class="grid">
 <colgroup>
-<col style="width: 48%"/>
-<col style="width: 15%"/>
-<col style="width: 22%"/>
-<col style="width: 14%"/>
+<col style="width: 67%"/>
+<col style="width: 32%"/>
 </colgroup>
 <thead>
 <tr class="header">
-<th><strong>Thông tin cần mô tả</strong></th>
-<th><strong>ma_don_vi</strong></th>
-<th><strong>ngay_hoan_thanh</strong></th>
-<th><strong>trang_thai</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Ý nghĩa nghiệp vụ</td>
-<td><textarea aria-label="ma_don_vi" data-f="bt2-1.7" rows="2"></textarea></td>
-<td><textarea aria-label="ngay_hoan_thanh" data-f="bt2-1.8" rows="2"></textarea></td>
-<td><textarea aria-label="trang_thai" data-f="bt2-1.9" rows="2"></textarea></td>
-</tr>
-<tr class="even">
-<td>Kiểu, định dạng</td>
-<td><textarea aria-label="ma_don_vi" data-f="bt2-1.10" rows="2"></textarea></td>
-<td><textarea aria-label="ngay_hoan_thanh" data-f="bt2-1.11" rows="2"></textarea></td>
-<td><textarea aria-label="trang_thai" data-f="bt2-1.12" rows="2"></textarea></td>
-</tr>
-<tr class="odd">
-<td>Bắt buộc / điều kiện có giá trị</td>
-<td><textarea aria-label="ma_don_vi" data-f="bt2-1.13" rows="2"></textarea></td>
-<td><textarea aria-label="ngay_hoan_thanh" data-f="bt2-1.14" rows="2"></textarea></td>
-<td><textarea aria-label="trang_thai" data-f="bt2-1.15" rows="2"></textarea></td>
-</tr>
-<tr class="even">
-<td>Giá trị cho phép và quy tắc liên quan</td>
-<td><textarea aria-label="ma_don_vi" data-f="bt2-1.16" rows="2"></textarea></td>
-<td><textarea aria-label="ngay_hoan_thanh" data-f="bt2-1.17" rows="2"></textarea></td>
-<td><textarea aria-label="trang_thai" data-f="bt2-1.18" rows="2"></textarea></td>
-</tr>
-<tr class="odd">
-<td>Ví dụ và đầu mối xác minh</td>
-<td><textarea aria-label="ma_don_vi" data-f="bt2-1.19" rows="2"></textarea></td>
-<td><textarea aria-label="ngay_hoan_thanh" data-f="bt2-1.20" rows="2"></textarea></td>
-<td><textarea aria-label="trang_thai" data-f="bt2-1.21" rows="2"></textarea></td>
-</tr>
-</tbody>
-</table></div></section><section class="sec" id="phan-c-kiem-soat-vong-doi"><h2>Phần C. Kiểm soát vòng đời</h2><div class="tblwrap"><table class="grid">
-<colgroup>
-<col style="width: 46%"/>
-<col style="width: 23%"/>
-<col style="width: 29%"/>
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>Giai đoạn</strong></th>
-<th><strong>Điểm kiểm soát</strong></th>
-<th><strong>Người / bằng chứng</strong></th>
+<th><strong>Câu hỏi</strong></th>
+<th><strong>Câu trả lời</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd ex">
-<td><em>Ví dụ - Tạo lập (hồ sơ hộ kinh doanh)</em></td>
-<td><em>Kiểm tra mã ngành theo danh mục ngay khi nhập</em></td>
-<td><em>Cán bộ một cửa; nhật ký phần mềm</em></td>
+<td><em>Ví dụ - Bảng hộ kinh doanh: một dòng là gì, nguồn ở
+đâu?</em></td>
+<td><em>Một dòng là một hộ kinh doanh tại ngày chốt; nguồn là phần mềm
+đăng ký hộ kinh doanh của bộ phận một cửa</em></td>
 </tr>
 <tr class="even">
-<td>Tạo lập, lưu giữ</td>
-<td><textarea aria-label="Điểm kiểm soát" data-f="bt2-1.22" rows="2"></textarea></td>
-<td><textarea aria-label="Người / bằng chứng" data-f="bt2-1.23" rows="2"></textarea></td>
+<td>Nguồn và mức chi tiết của một dòng là gì?</td>
+<td><textarea aria-label="Câu trả lời" data-f="bt2-1.1" rows="2"></textarea></td>
 </tr>
 <tr class="odd">
-<td>Cập nhật, chia sẻ</td>
-<td><textarea aria-label="Điểm kiểm soát" data-f="bt2-1.24" rows="2"></textarea></td>
-<td><textarea aria-label="Người / bằng chứng" data-f="bt2-1.25" rows="2"></textarea></td>
+<td>Đường đi từ nguồn đến báo cáo qua những luồng nào?</td>
+<td><textarea aria-label="Câu trả lời" data-f="bt2-1.2" rows="2"></textarea></td>
 </tr>
 <tr class="even">
-<td>Xem xét lưu trữ, bàn giao hoặc xóa</td>
-<td><textarea aria-label="Điểm kiểm soát" data-f="bt2-1.26" rows="2"></textarea></td>
-<td><textarea aria-label="Người / bằng chứng" data-f="bt2-1.27" rows="2"></textarea></td>
+<td>Bảng mã và điểm kiểm tra nằm ở đâu?</td>
+<td><textarea aria-label="Câu trả lời" data-f="bt2-1.3" rows="2"></textarea></td>
+</tr>
+<tr class="odd">
+<td>HS05 cần phản hồi về đâu, có được tự sửa không?</td>
+<td><textarea aria-label="Câu trả lời" data-f="bt2-1.4" rows="2"></textarea></td>
+</tr>
+<tr class="even">
+<td>Thông tin nào chưa đủ trước khi dùng hoặc chia sẻ?</td>
+<td><textarea aria-label="Câu trả lời" data-f="bt2-1.5" rows="2"></textarea></td>
 </tr>
 </tbody>
-</table></div>
-<p class="ex"><em><strong>Ví dụ:</strong> cột "ngày cấp" dễ bị hiểu là ngày nộp hồ
-sơ; nên ghi rõ định nghĩa trong từ điển dữ liệu.</em></p>
-<div><p><strong>Góp ý của người ngồi cạnh (một chỗ dễ hiểu sai và cách
-sửa):</strong> </p><textarea aria-label="Nội dung" class="big" data-f="bt2-1.28" rows="3"></textarea></div></section>
-<p class="done">Hết phiếu BT2.1. Bấm <b>Tải bản lưu</b> để giữ một bản, và <b>In / Lưu PDF</b> khi giảng viên yêu cầu nộp. Tiếp theo: <a href="bt2-2.html">BT2.2 - Chuẩn hóa trích đoạn danh mục dữ liệu tỉnh Sơn La</a>.</p>
+</table></div></section>
+<p class="done">Hết phiếu BT2.1. Bấm <b>Tải bản lưu</b> để giữ một bản, và <b>In / Lưu PDF</b> khi giảng viên yêu cầu nộp. Tiếp theo: <a href="bt2-2.html">BT2.2 - Mô tả bộ dữ liệu, trường dữ liệu và điểm kiểm soát vòng đời</a>.</p>
 </main>
-<script>const APP="qtdl-phieu-rg",VER=1,PAGES={"bt1-1": {"code": "BT1.1", "title": "Yêu cầu cung cấp dữ liệu phục vụ báo cáo liên đơn vị", "nf": 25, "day": "1", "file": "bt1-1.html", "form": "40 phút", "product": "Phân tích yêu cầu cung cấp dữ liệu liên đơn vị", "meta": "Ngày 1 · 40 phút"}, "bt1-2": {"code": "BT1.2", "title": "Ba tình huống thường gặp ở cơ quan, đơn vị", "nf": 15, "day": "1", "file": "bt1-2.html", "form": "30 phút", "product": "Ba tình huống thường gặp ở cơ quan, đơn vị: văn bản nói gì - đúng chưa - cải thiện từ ngày mai", "meta": "Ngày 1 · 30 phút"}, "bt2-1": {"code": "BT2.1", "title": "Mô tả bộ dữ liệu, trường dữ liệu và điểm kiểm soát vòng đời", "nf": 28, "day": "2", "file": "bt2-1.html", "form": "35 phút", "product": "Mô tả bộ dữ liệu, trường dữ liệu, vòng đời", "meta": "Ngày 2 · 35 phút"}, "bt2-2": {"code": "BT2.2", "title": "Chuẩn hóa trích đoạn danh mục dữ liệu tỉnh Sơn La", "nf": 16, "day": "2", "file": "bt2-2.html", "form": "25 phút", "product": "Chuẩn hóa trích đoạn danh mục dữ liệu thật", "meta": "Ngày 2 · 25 phút"}, "bt3-1": {"code": "BT3.1", "title": "Phát hiện vấn đề chất lượng và đề xuất xử lý tại nguồn", "nf": 43, "day": "3", "file": "bt3-1.html", "form": "40 phút", "product": "Phát hiện vấn đề chất lượng, đề xuất xử lý tại nguồn", "meta": "Ngày 3 · 40 phút"}, "bt3-2": {"code": "BT3.2", "title": "Phối hợp kiểm soát trước khi chia sẻ và sử dụng dữ liệu", "nf": 31, "day": "3", "file": "bt3-2.html", "form": "35 phút", "product": "Phương án phối hợp trước khi chia sẻ", "meta": "Ngày 3 · 35 phút"}, "bt4-1": {"code": "BT4.1", "title": "Lựa chọn phương án chia sẻ, công bố và dùng AI cho báo cáo tiến độ", "nf": 19, "day": "4", "file": "bt4-1.html", "form": "45 phút", "product": "Chọn phương án chia sẻ, công bố và dùng AI", "meta": "Ngày 4 · 45 phút"}, "bt4-2": {"code": "BT4.2", "title": "Chia sẻ an toàn và xử lý sự cố", "nf": 9, "day": "4", "file": "bt4-2.html", "form": "25 phút", "product": "Ba tình huống chia sẻ an toàn và xử lý sự cố", "meta": "Ngày 4 · 25 phút"}, "btck": {"code": "BTCK", "title": "Phương án quản trị và sử dụng dữ liệu theo dõi giải quyết hồ sơ", "nf": 91, "day": "Cuối khóa", "file": "btck.html", "form": "Nộp ngày kết thúc khóa", "product": "Phiếu phương án quản trị và sử dụng dữ liệu (5 bước), làm cá nhân", "meta": "Làm cá nhân · nộp vào ngày kết thúc khóa học"}};
+<script>const APP="qtdl-phieu",VER=4,PAGES={"bt1-1": {"code": "BT1.1", "title": "Yêu cầu cung cấp dữ liệu phục vụ báo cáo liên đơn vị", "nf": 25, "day": "1", "file": "bt1-1.html", "form": "40 phút", "product": "Phân tích yêu cầu cung cấp dữ liệu liên đơn vị", "meta": "Ngày 1 · 40 phút"}, "bt1-2": {"code": "BT1.2", "title": "Rà soát căn cứ pháp lý của một khung", "nf": 15, "day": "1", "file": "bt1-2.html", "form": "20 phút", "product": "Rà soát căn cứ pháp lý của một khung", "meta": "Ngày 1 · 20 phút"}, "bt1-3": {"code": "BT1.3", "title": "Ba tình huống thường gặp ở cơ quan, đơn vị", "nf": 15, "day": "1", "file": "bt1-3.html", "form": "30 phút", "product": "Ba tình huống thường gặp ở cơ quan, đơn vị: văn bản nói gì - đúng chưa - cải thiện từ ngày mai", "meta": "Ngày 1 · 30 phút"}, "bt2-1": {"code": "BT2.1", "title": "Đọc sơ đồ nguồn và luồng dữ liệu", "nf": 5, "day": "2", "file": "bt2-1.html", "form": "30 phút", "product": "Đọc sơ đồ nguồn và luồng dữ liệu", "meta": "Ngày 2 · 30 phút"}, "bt2-2": {"code": "BT2.2", "title": "Mô tả bộ dữ liệu, trường dữ liệu và điểm kiểm soát vòng đời", "nf": 28, "day": "2", "file": "bt2-2.html", "form": "35 phút", "product": "Mô tả bộ dữ liệu, trường dữ liệu, vòng đời", "meta": "Ngày 2 · 35 phút"}, "bt2-3": {"code": "BT2.3", "title": "Chuẩn hóa trích đoạn danh mục dữ liệu tỉnh Sơn La", "nf": 16, "day": "2", "file": "bt2-3.html", "form": "25 phút", "product": "Chuẩn hóa trích đoạn danh mục dữ liệu thật", "meta": "Ngày 2 · 25 phút"}, "bt3-1": {"code": "BT3.1", "title": "Phát hiện vấn đề chất lượng và đề xuất xử lý tại nguồn", "nf": 43, "day": "3", "file": "bt3-1.html", "form": "40 phút", "product": "Phát hiện vấn đề chất lượng, đề xuất xử lý tại nguồn", "meta": "Ngày 3 · 40 phút"}, "bt3-2": {"code": "BT3.2", "title": "Phối hợp kiểm soát trước khi chia sẻ và sử dụng dữ liệu", "nf": 31, "day": "3", "file": "bt3-2.html", "form": "35 phút", "product": "Phương án phối hợp trước khi chia sẻ", "meta": "Ngày 3 · 35 phút"}, "bt3-3": {"code": "BT3.3", "title": "Rà phần mềm đơn vị đang dùng", "nf": 11, "day": "3", "file": "bt3-3.html", "form": "15 phút", "product": "Rà phần mềm đơn vị đang dùng theo 5 yêu cầu về dữ liệu", "meta": "Ngày 3 · 15 phút"}, "bt4-1": {"code": "BT4.1", "title": "Lựa chọn phương án chia sẻ, công bố và dùng AI cho báo cáo tiến độ", "nf": 19, "day": "4", "file": "bt4-1.html", "form": "45 phút", "product": "Chọn phương án chia sẻ, công bố và dùng AI", "meta": "Ngày 4 · 45 phút"}, "bt4-2": {"code": "BT4.2", "title": "Bảng kiểm tra trước khi gắn nhãn \"dữ liệu mở\"", "nf": 16, "day": "4", "file": "bt4-2.html", "form": "20 phút", "product": "Bảng kiểm tra trước khi gắn nhãn \"dữ liệu mở\"", "meta": "Ngày 4 · 20 phút"}, "bt4-3": {"code": "BT4.3", "title": "Chia sẻ an toàn và xử lý sự cố", "nf": 9, "day": "4", "file": "bt4-3.html", "form": "25 phút", "product": "Ba tình huống chia sẻ an toàn và xử lý sự cố", "meta": "Ngày 4 · 25 phút"}, "btck": {"code": "BTCK", "title": "Phương án quản trị và sử dụng dữ liệu theo dõi giải quyết hồ sơ", "nf": 91, "day": "Cuối khóa", "file": "btck.html", "form": "Nộp ngày kết thúc khóa", "product": "Phiếu phương án quản trị và sử dụng dữ liệu (5 bước), làm cá nhân", "meta": "Làm cá nhân · nộp vào ngày kết thúc khóa học"}};
 {
 const P = document.body.dataset.page;
 const K = k => APP + '.' + VER + '.' + k;
